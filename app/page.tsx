@@ -125,7 +125,7 @@ export default function Home() {
             </h1>
             <p className="mt-3 text-[1.05rem] font-medium text-navy">{personal.roleLine}</p>
             <p className="mt-5 max-w-[34rem] text-[1.08rem] leading-relaxed text-body">
-              {personal.intro[0]} {personal.intro[1]}
+              {personal.intro.join(" ")}
             </p>
 
             <div className="mt-7 max-w-[34rem] border border-navy/25 bg-navy-soft/60 px-5 py-4">
@@ -153,9 +153,9 @@ export default function Home() {
               accent="#0f2c47"
               label="Airbus SE · Valuation"
               rows={[
-                { k: "DCF value vs share price", v: "€189.45 vs €198.40" },
-                { k: "Recommendation", v: "HOLD (−4.5%)" },
-                { k: "WACC / terminal growth", v: "7.30% / 3.00%" },
+                { k: "DCF value vs share price", v: "€147.82 vs €198.40" },
+                { k: "Recommendation", v: "SELL (−25.5%)" },
+                { k: "WACC / terminal growth", v: "7.30% / 2.00%" },
               ]}
             />
             <Snapshot
@@ -187,10 +187,10 @@ export default function Home() {
               title={airbus.title}
               summary={airbus.summary}
               metrics={[
-                { k: "DCF value per share", v: "€189.45" },
+                { k: "DCF value per share", v: "€147.82" },
                 { k: "Share price (31-Dec-2025)", v: "€198.40" },
-                { k: "Recommendation", v: "HOLD (−4.5%)" },
-                { k: "Football field", v: "€136.6–€359.0" },
+                { k: "Recommendation", v: "SELL (−25.5%)" },
+                { k: "Football field", v: "€113.7–€359.0" },
               ]}
               tags={airbus.tags}
               chart={
@@ -266,22 +266,26 @@ export default function Home() {
               </ul>
 
               <h3 className="mt-10 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-muted">Experience</h3>
-              <div className="mt-3 border-t border-ink/70 py-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-medium text-ink">
-                    {experience.role} — {experience.company}, {experience.place}
-                  </p>
-                  <p className="num text-[0.85rem] text-muted">{experience.period}</p>
-                </div>
-                <ul className="mt-2 space-y-1 text-[0.95rem]">
-                  {experience.bullets.map((b) => (
-                    <li key={b} className="flex gap-2.5">
-                      <span aria-hidden="true" className="mt-[0.65rem] h-1 w-1 shrink-0 bg-muted" />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="mt-3 divide-y divide-rule border-t border-ink/70">
+                {experience.map((x) => (
+                  <li key={x.role} className="py-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-medium text-ink">
+                        {x.role} — {x.company}, {x.place}
+                      </p>
+                      <p className="num text-[0.85rem] text-muted">{x.period}</p>
+                    </div>
+                    <ul className="mt-2 space-y-1 text-[0.95rem]">
+                      {x.bullets.map((b) => (
+                        <li key={b} className="flex gap-2.5">
+                          <span aria-hidden="true" className="mt-[0.65rem] h-1 w-1 shrink-0 bg-muted" />
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div>

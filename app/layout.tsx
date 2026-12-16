@@ -11,7 +11,7 @@ import { Footer } from "@/components/footer";
 import { SITE_URL, personal } from "@/data/personal";
 
 const description =
-  "Corporate Finance and FP&A portfolio of Rohin Dillibabu, MiM student at ESSCA Paris: an Airbus DCF and comparable-company valuation and a Starbucks driver-based three-statement forecast.";
+  "Corporate Finance and FP&A portfolio of Rohin Dillibabu, MIM student at ESSCA Paris: an Airbus DCF and comparable-company valuation and a Starbucks driver-based three-statement forecast.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

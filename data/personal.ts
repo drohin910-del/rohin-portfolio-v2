@@ -8,11 +8,12 @@ export const personal = {
   email: "drohin910@gmail.com",
   phoneDisplay: "+33 7 80 87 68 41",
   phoneHref: "tel:+33780876841",
-  linkedinDisplay: "linkedin.com/in/rohin20",
-  linkedinHref: "https://www.linkedin.com/in/rohin20",
+  linkedinDisplay: "linkedin.com/in/rohin-dillibabu",
+  linkedinHref: "https://www.linkedin.com/in/rohin-dillibabu",
   cvHref: "/resume/Rohin-Dillibabu-CV.pdf",
   intro: [
-    "Master in Management student specialising in Corporate Finance at ESSCA, Paris.",
+    "Final-year Master in Management (MIM) student in Finance, Accounting and Management Control at ESSCA, Paris.",
+    "As a Financial Analyst Intern, I prepared monthly reports, budget vs actual analysis and a Power BI KPI dashboard.",
     "I build Excel financial models using public filings, including a driver-based three-statement forecast for Starbucks and a DCF valuation with comparable company analysis for Airbus.",
   ],
   availability: {
@@ -27,7 +28,7 @@ export const education = [
   {
     school: "ESSCA School of Management",
     place: "Paris",
-    degree: "Master in Management (MiM), Corporate Finance – Accounting and Finance",
+    degree: "Master in Management (MIM), Finance, Accounting and Management Control",
     period: "2025 – 2027",
     detail:
       "Key courses: Advanced Corporate Finance (Financial Modelling) · Advanced Management Control · Consolidated Accounts & IFRS · Quantitative Methods for Finance",
@@ -41,17 +42,30 @@ export const education = [
   },
 ] as const;
 
-export const experience = {
-  role: "HR Intern",
-  company: "KUN Capital (Ashok Leyland)",
-  place: "Chennai, India",
-  period: "Feb – Mar 2025",
-  bullets: [
-    "Organised and maintained records for 100+ employees in Excel.",
-    "Coordinated compensation-data processing for 100+ employees.",
-    "Screened and tracked 50+ candidates through the hiring pipeline.",
-  ],
-} as const;
+export const experience = [
+  {
+    role: "Financial Analyst Intern",
+    company: "Hocus Pocus VFX",
+    place: "Chennai, India (Remote)",
+    period: "Jun – Dec 2026",
+    bullets: [
+      "Compared monthly results with the budget and highlighted the main differences (budget vs actual).",
+      "Built a Power BI dashboard with 6 KPIs on forecast and budget, shared with management.",
+      "Prepared 6 monthly reports on revenue, costs and cash to track company performance.",
+      "Independently compared the company's profitability, liquidity and solvency ratios with 3 competitors.",
+    ],
+  },
+  {
+    role: "HR Intern",
+    company: "KUN Capital (Ashok Leyland)",
+    place: "Chennai, India",
+    period: "Feb – Mar 2025",
+    bullets: [
+      "Maintained accurate Excel records for 100+ employees, used by HR for payroll and reporting.",
+      "Helped the HR team prepare salary data for 100+ employees before payroll.",
+    ],
+  },
+] as const;
 
 export const skills = [
   {
@@ -68,7 +82,7 @@ export const skills = [
   },
 ] as const;
 
-export const languages = ["English C1 (IELTS 7.0)", "French A2", "Tamil (native)"] as const;
+export const languages = ["English C1 (IELTS 7.0)", "French A2 (progressing to B1)", "Tamil (native)"] as const;
 
 export const interests = [
   "Personal Investing & Market Analysis",

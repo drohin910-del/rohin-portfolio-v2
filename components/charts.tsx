@@ -150,13 +150,14 @@ export function FootballField({
   const labelW = compact ? 150 : 190;
   const left = labelW + 10;
   const right = W - 16;
-  const min = 100;
+  const min = 60;
   const max = 380;
   const sx = (v: number) => left + ((v - min) / (max - min)) * (right - left);
   const rowH = compact ? 36 : 42;
   const top = 40;
   const H = top + rows.length * rowH + 44;
-  const ticks = [150, 200, 250, 300, 350];
+  const ticks = [100, 150, 200, 250, 300, 350];
+  const halo = compact ? "#fbfaf7" : "#ffffff";
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
@@ -188,9 +189,6 @@ export function FootballField({
               height={rowH - 18}
               fill={i === 0 ? "#1f4e79" : "#7d9cba"}
             />
-            <text x={sx(r.low) - 5} y={y + rowH / 2 + 4} fontSize={11.5} textAnchor="end" fill={MUTED} fontFamily="IBM Plex Mono, monospace">
-              {r.low.toFixed(1)}
-            </text>
             <text x={sx(r.high) + 5} y={y + rowH / 2 + 4} fontSize={11.5} fill={MUTED} fontFamily="IBM Plex Mono, monospace">
               {r.high.toFixed(1)}
             </text>
@@ -199,6 +197,23 @@ export function FootballField({
       })}
       <line x1={sx(dcf)} x2={sx(dcf)} y1={top - 10} y2={H - 30} stroke={INK} strokeWidth={1.6} />
       <line x1={sx(price)} x2={sx(price)} y1={top - 10} y2={H - 30} stroke="#9a7431" strokeWidth={1.6} strokeDasharray="4 3" />
+      {rows.map((r, i) => (
+        <text
+          key={r.method}
+          x={sx(r.low) - 5}
+          y={top + i * rowH + rowH / 2 + 4}
+          fontSize={11.5}
+          textAnchor="end"
+          fill={MUTED}
+          fontFamily="IBM Plex Mono, monospace"
+          stroke={halo}
+          strokeWidth={4}
+          paintOrder="stroke"
+          strokeLinejoin="round"
+        >
+          {r.low.toFixed(1)}
+        </text>
+      ))}
       <text x={sx(dcf) - 4} y={top - 16} fontSize={12} textAnchor="end" fill={INK} fontFamily="IBM Plex Mono, monospace">
         DCF €{dcf.toFixed(2)}
       </text>

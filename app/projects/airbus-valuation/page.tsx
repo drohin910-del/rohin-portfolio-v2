@@ -9,11 +9,11 @@ import { fmtBn, fmtInt, fmtPct } from "@/lib/format";
 export const metadata: Metadata = {
   title: "Airbus SE — Equity Research & DCF Valuation",
   description:
-    "Independent Airbus SE valuation: five-year FCFF forecast, 7.30% WACC, DCF value of €189.45 per share vs €198.40, comparable companies, sensitivity and football field. HOLD.",
+    "Independent Airbus SE valuation: five-year FCFF forecast, 7.30% WACC, DCF value of €147.82 per share vs €198.40, comparable companies, sensitivity and football field. SELL.",
   alternates: { canonical: a.path },
   openGraph: {
     title: "Airbus SE — Equity Research & DCF Valuation | Rohin Dillibabu",
-    description: "DCF value €189.45 per share vs €198.40 share price (31-Dec-2025): HOLD. 16-sheet Excel model.",
+    description: "DCF value €147.82 per share vs €198.40 share price (31-Dec-2025): SELL. 16-sheet Excel model.",
     url: a.path,
     images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
@@ -126,7 +126,7 @@ export default function AirbusPage() {
           <section aria-labelledby="forecast">
             <H2 id="forecast">Revenue and margin, FY2023A–FY2030F</H2>
             <p className="mt-2 mb-5 max-w-3xl text-muted">
-              Revenue grows from €73.4bn to €99.8bn as deliveries ramp up; EBIT margin moves from 8.3% to 9.0%.
+              Revenue grows from €73.4bn to €99.8bn as deliveries ramp up; EBIT margin dips to 8.1% in FY2026F as other income is normalised, then rises to 8.8% by FY2030F.
             </p>
             <div className="overflow-x-auto border border-rule bg-surface p-4">
               <div className="min-w-[560px]">
@@ -180,7 +180,7 @@ export default function AirbusPage() {
             <H2 id="dcf">Free cash flow and DCF</H2>
             <p className="mt-2 mb-5 max-w-3xl text-muted">
               FCFF = NOPAT + D&amp;A − capex − change in operating working capital, discounted at 7.30% over five years, plus a
-              Gordon-growth terminal value at 3.00%.
+              Gordon-growth terminal value at 2.0% on a normalised terminal FCFF.
             </p>
             <div className="grid gap-6">
               <figure className="min-w-0 border border-rule bg-surface p-4">
@@ -203,7 +203,7 @@ export default function AirbusPage() {
                       format={(v) =>
                         v < 0 ? `(${fmtInt(-v)})` : v.toLocaleString("en-GB", { maximumFractionDigits: 1 })
                       }
-                      ariaLabel="Bridge from PV of FCFF €21,652m and PV of terminal value €115,394m to enterprise value €137,046.5m, plus net cash €12,171m, less non-controlling interest €80m, to equity value €149,137.5m."
+                      ariaLabel="Bridge from PV of FCFF €20,784.5m and PV of terminal value €83,495m to enterprise value €104,279.5m, plus net cash €12,171m, less non-controlling interest €80m, to equity value €116,370.5m."
                     />
                   </div>
                 </div>
@@ -212,7 +212,7 @@ export default function AirbusPage() {
             <div className="mt-6 grid gap-4 border-y border-rule py-5 sm:grid-cols-3">
               <p className="text-[0.95rem]">
                 <span className="block text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-muted">Equity value</span>
-                <span className="num text-[1.15rem] text-ink">€149,137.5m</span>
+                <span className="num text-[1.15rem] text-ink">€116,370.5m</span>
               </p>
               <p className="text-[0.95rem]">
                 <span className="block text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-muted">÷ Shares</span>
@@ -220,10 +220,10 @@ export default function AirbusPage() {
               </p>
               <p className="text-[0.95rem]">
                 <span className="block text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-muted">= Value per share</span>
-                <span className="num text-[1.15rem] font-semibold text-navy">€189.45</span>
+                <span className="num text-[1.15rem] font-semibold text-navy">€147.82</span>
               </p>
             </div>
-            <Note>Terminal value is {a.tvShare} of enterprise value — see the sensitivity grid and judgement calls.</Note>
+            <Note>Terminal value is {a.tvShare} of enterprise value, explained in the model — see the sensitivity grid and judgement calls.</Note>
           </section>
 
           <section aria-labelledby="wacc">
@@ -288,7 +288,7 @@ export default function AirbusPage() {
                 </tbody>
               </table>
             </div>
-            <Note>Blue cells are at or above the €198.40 share price; grey cells are below it. Range: €136.6–€333.7.</Note>
+            <Note>Blue cells are at or above the €198.40 share price; grey cells are below it. Range: €113.7–€223.2.</Note>
           </section>
 
           <section aria-labelledby="comps">
@@ -302,7 +302,7 @@ export default function AirbusPage() {
               rows={a.comps.map((c) => [c.company, c.ticker, c.evRev, c.evEbitda, c.pe] as const)}
               highlightLast
             />
-            <Note>*The P/E median excludes Boeing (90.1x) as an earnings outlier.</Note>
+            <Note>*The P/E median and range exclude Boeing (90.1x) as an earnings outlier; EV multiples use all four peers.</Note>
             <dl className="mt-6 grid max-w-2xl grid-cols-3 gap-4">
               {a.impliedFromMedians.map((m) => (
                 <Metric key={m.method} label={`Implied · ${m.method}`} value={m.value} />
@@ -313,14 +313,14 @@ export default function AirbusPage() {
           <section aria-labelledby="football">
             <H2 id="football">Football field</H2>
             <p className="mt-2 mb-5 max-w-3xl text-muted">
-              All four methods side by side. The DCF value and the share price both sit in the lower-middle of the range.
+              All four methods side by side. The DCF value sits near the bottom of the range, close to the P/E cross-check, while the share price sits in the lower-middle.
             </p>
             <div className="overflow-x-auto border border-rule bg-surface p-4">
               <div className="min-w-[560px]">
                 <FootballField rows={a.footballField} dcf={a.dcfValue} price={a.sharePrice} />
               </div>
             </div>
-            <Note>Overall range €136.6–€359.0 per share. Rating bands: BUY above +15%, SELL below −15%, HOLD in between.</Note>
+            <Note>Overall range €113.7–€359.0 per share. Rating bands: BUY above +15%, SELL below −15%, HOLD in between.</Note>
           </section>
 
           <JudgementBox items={a.judgement} />
